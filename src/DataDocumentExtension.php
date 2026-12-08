@@ -2,17 +2,15 @@
 
 namespace Level51\DataDocuments;
 
-use SilverStripe\ORM\DataExtension;
+use SilverStripe\Core\Extension;
 
 /**
  * @property DataDocument|DataDocumentExtension $owner
  */
-class DataDocumentExtension extends DataExtension
+class DataDocumentExtension extends Extension
 {
     public function onAfterWrite()
     {
-        parent::onAfterWrite();
-
         $this->commit();
     }
 
@@ -28,8 +26,6 @@ class DataDocumentExtension extends DataExtension
 
     public function onBeforeDelete()
     {
-        parent::onBeforeDelete();
-
         $this->undoCommit();
     }
 

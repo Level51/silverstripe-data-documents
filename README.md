@@ -23,6 +23,16 @@ composer require level51/silverstripe-data-documents
 It is faily easy to create your own adapter. Just create a class and make it
 implement the `DataDocumentStore` interface.
 
+## Silverstripe compatibility
+
+Version 0.3 supports Silverstripe Framework 4, 5 and 6. Use a PHP 8 release
+supported by your framework version. Models implementing `DataDocument` still
+receive the synchronization hooks automatically.
+
+If you maintain an adapter, allow `^0.3` in its Composer constraint once you
+have tested writes and deletes. If you subclass `DataDocumentExtension`,
+check any calls to inherited hooks. Its base class is now `SilverStripe\Core\Extension`.
+
 ## Recipe
 
 1. Install or create a document store adapter
